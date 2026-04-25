@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Notes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Your Notes</h1>
+      <div class="user">
+        Signed in as <strong>{{ email }}</strong> &middot;
+        <a href="/logout">Log out</a>
+      </div>
+    </div>
+    <form method="POST" class="note-form">
+      <textarea name="note" rows="3" placeholder="Write something..." required></textarea>
+      <button type="submit">Add note</button>
+    </form>
+    <div class="notes">
+      {% if notes %}
+        {% for n in notes|reverse %}
+          <div class="note">
+            <p>{{ n.text }}</p>
+            <form method="POST" action="/delete/{{ n.id }}">
+              <button type="submit" class="delete">Delete</button>
+            </form>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty">No notes yet. Add one above.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
